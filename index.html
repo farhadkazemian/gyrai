@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>GyrAI — Secure, Intelligent Automation</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+	<header class="site-header">
+		<nav class="nav container">
+			<a class="logo" href="#">GyrAI</a>
+			<button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Toggle navigation">
+				<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+			</button>
+			<ul id="primary-nav" class="nav-links">
+				<li><a href="#hero">Home</a></li>
+				<li><a href="#solutions">Solutions</a></li>
+				<li><a href="#about">About</a></li>
+				<li><a href="#contact">Contact</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<main>
+		<section id="hero" class="hero">
+			<div class="container hero-inner">
+				<div class="hero-copy">
+					<h1>Empowering Businesses with Secure, Intelligent Automation.</h1>
+					<p class="lead">Private AI. Real Results. Total Control.</p>
+					<div class="hero-cta">
+						<a class="btn primary" href="#contact">Get in Touch</a>
+						<a class="btn ghost" href="#solutions">Our Solutions</a>
+					</div>
+				</div>
+				<div class="hero-visual" aria-hidden>
+					<div class="device-mock">
+						<svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" class="device-svg"><rect x="2" y="2" width="156" height="116" rx="8" fill="#07121a" stroke="#1E90FF" stroke-opacity="0.15"></rect><circle cx="24" cy="24" r="10" fill="#07121a" stroke="#1E90FF" stroke-opacity="0.4"></circle></svg>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="solutions" class="solutions">
+			<div class="container">
+				<h2 class="section-title">Solutions</h2>
+				<p class="section-sub">Practical, secure AI tailored to enterprise requirements.</p>
+				<div class="cards">
+					<article class="card">
+						<div class="card-icon">📚</div>
+						<h3>Customer Support AI</h3>
+						<p>Retrieval-augmented generation systems that power fast, accurate, and private customer support experiences.</p>
+					</article>
+
+					<article class="card">
+						<div class="card-icon">🖥️</div>
+						<h3>Local Coding Agent Servers</h3>
+						<p>Deploy secure, on-premise coding agents and development assistants that keep code and data within your environment.</p>
+					</article>
+
+					<article class="card">
+						<div class="card-icon">⚙️</div>
+						<h3>AI-Driven Digital Transformation</h3>
+						<p>End-to-end AI strategies to modernize workflows, automate processes, and accelerate business outcomes.</p>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section id="about" class="about">
+			<div class="container">
+				<h2 class="section-title">About</h2>
+				<p class="about-text">GyrAI empowers organizations to unlock real value from artificial intelligence through secure, practical, and customized solutions. We specialize in delivering on-premise and private AI systems that enable true digital transformation.</p>
+			</div>
+		</section>
+
+		<section id="contact" class="contact">
+			<div class="container">
+				<h2 class="section-title">Contact</h2>
+				<p class="section-sub">Get in touch to learn how GyrAI can help your organization.</p>
+				<form class="contact-form" onsubmit="handleForm(event)" novalidate>
+					<div class="form-grid">
+						<label class="form-field">
+							<span class="sr-only">Name</span>
+							<input type="text" name="name" placeholder="Name" required>
+						</label>
+
+						<label class="form-field">
+							<span class="sr-only">Email</span>
+							<input type="email" name="email" placeholder="Email" required>
+						</label>
+
+						<label class="form-field full">
+							<span class="sr-only">Message</span>
+							<textarea name="message" rows="6" placeholder="Message" required></textarea>
+						</label>
+
+						<div class="form-actions">
+							<button class="btn primary" type="submit">Send Message</button>
+						</div>
+					</div>
+				</form>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="container footer-inner">
+			<p>© 2025 GyrAI. All rights reserved.</p>
+			<nav class="footer-nav" aria-label="Footer">
+				<a href="#privacy">Privacy</a>
+				<a href="#terms">Terms</a>
+			</nav>
+		</div>
+	</footer>
+
+	<script>
+		// Mobile nav toggle
+		const toggle = document.querySelector('.nav-toggle');
+		const nav = document.getElementById('primary-nav');
+		toggle.addEventListener('click', () => {
+			const expanded = toggle.getAttribute('aria-expanded') === 'true' || false;
+			toggle.setAttribute('aria-expanded', !expanded);
+			nav.classList.toggle('open');
+		});
+
+		// Smooth scroll for anchor links
+		document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+			anchor.addEventListener('click', function (e) {
+				const targetId = this.getAttribute('href');
+				if (targetId.length > 1 && document.querySelector(targetId)) {
+					e.preventDefault();
+					document.querySelector(targetId).scrollIntoView({ behavior: 'smooth', block: 'start' });
+					// Close mobile nav after click
+					if (nav.classList.contains('open')) {
+						nav.classList.remove('open');
+						toggle.setAttribute('aria-expanded', 'false');
+					}
+				}
+			});
+		});
+
+		function handleForm(e) {
+			e.preventDefault();
+			const btn = e.target.querySelector('button[type="submit"]');
+			btn.disabled = true;
+			btn.textContent = 'Sending...';
+			setTimeout(() => {
+				btn.textContent = 'Sent ✓';
+				btn.classList.add('sent');
+			}, 800);
+		}
+	</script>
+</body>
+</html>
